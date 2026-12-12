@@ -1,50 +1,39 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-accent="rose">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jawaria Javid · Portfolio</title>
-  <meta name="description" content="Portfolio of Jawaria Javid — Managing Director at SAMUFORGE, Computer Science student at UET Peshawar, Flutter developer, deep learning researcher and data analysis enthusiast." />
-  <meta property="og:title" content="Jawaria Javid · Portfolio" />
-  <meta property="og:description" content="Managing Director at SAMUFORGE · Computer Science student · Software & Mobile App Development · AI Research" />
+  <title>Jawaria Javid · Managing Director, SAMUFORGE</title>
+  <meta name="description" content="Jawaria Javid — Managing Director at SAMUFORGE and Computer Science student at UET Peshawar. Mobile & software development, deep learning research and data analysis." />
+  <meta property="og:title" content="Jawaria Javid · Managing Director, SAMUFORGE" />
+  <meta property="og:description" content="Managing Director at SAMUFORGE · Computer Science, UET Peshawar · Software, AI research and data analysis." />
   <meta property="og:image" content="assets/images/profile-web.jpg" />
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Loader -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader-heart">💗</div>
-    <p>Loading something lovely…</p>
-  </div>
-
   <div class="scroll-progress" id="scrollProgress"></div>
-  <canvas id="petals" aria-hidden="true"></canvas>
 
   <!-- Navigation -->
   <header class="nav" id="nav">
-    <a href="#home" class="nav-logo">Jawaria<span>.</span></a>
+    <a href="#home" class="nav-logo" aria-label="Jawaria Javid, home"><span class="mono">JJ</span> Jawaria Javid</a>
     <nav class="nav-links" id="navLinks">
       <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#journey">Journey</a>
+      <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
-      <a href="#certificates">Certificates</a>
-      <a href="#guestbook">Guestbook</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-actions">
-      <div class="accent-picker" role="group" aria-label="Choose accent colour">
-        <button class="dot" data-set-accent="rose" title="Rose" aria-label="Rose accent"></button>
-        <button class="dot" data-set-accent="lavender" title="Lavender" aria-label="Lavender accent"></button>
-        <button class="dot" data-set-accent="peach" title="Peach" aria-label="Peach accent"></button>
-        <button class="dot" data-set-accent="mint" title="Mint" aria-label="Mint accent"></button>
-      </div>
-      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
-      <button class="icon-btn burger" id="burger" aria-label="Open menu">☰</button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+      <a href="assets/documents/Jawaria_Javid_CV.pdf" class="btn btn-small btn-primary nav-cv" download>Download CV</a>
+      <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </header>
 
@@ -52,107 +41,116 @@
     <!-- Hero -->
     <section class="hero" id="home">
       <div class="hero-text reveal">
-        <p class="greeting" id="greeting">Hello ✨</p>
-        <h1>I'm <span class="name-gradient">Jawaria Javid</span></h1>
-        <h2 class="typed-line"><span id="typed"></span><span class="caret">|</span></h2>
         <a class="company-pill" href="https://samuforge.com" target="_blank" rel="noopener">
           <img src="assets/logos/orgs/samuforge.svg" alt="" />
           <span>Managing Director · <strong>SAMUFORGE</strong></span>
-          <span class="arrow">↗</span>
+          <span class="arrow" aria-hidden="true">↗</span>
         </a>
-        <p class="hero-sub">Managing Director at <strong>SAMUFORGE</strong> and Computer Science student at <strong>UET Peshawar</strong>. I love building user-focused apps, exploring deep learning and turning data into meaningful insights.</p>
+        <h1>Jawaria <em>Javid</em></h1>
+        <p class="typed-line"><span id="typed">Software &amp; Mobile App Developer</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="hero-sub">I lead SAMUFORGE, a technology studio building mobile apps, websites and data solutions, while studying Computer Science at UET Peshawar. My work combines software engineering, applied deep learning research and data analysis.</p>
         <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">View my work 💼</a>
-          <a href="assets/documents/Jawaria_Javid_CV.pdf" class="btn btn-ghost" download>Download CV 📎</a>
+          <a href="#projects" class="btn btn-primary">View projects</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
         </div>
-        <div class="status-pill"><span class="pulse"></span><span id="statusText">Open to internships & collaborations</span></div>
+        <ul class="hero-facts">
+          <li><img src="assets/logos/orgs/uet-peshawar.png" alt="" />BS Computer Science, UET Peshawar</li>
+          <li><span class="pulse"></span>Open to internships &amp; collaborations</li>
+        </ul>
       </div>
 
       <div class="hero-visual reveal">
-        <div class="blob"></div>
-        <div class="photo-frame" id="photoFrame" title="Click me for a surprise 💕">
-          <img src="assets/images/profile-web.jpg" alt="Portrait of Jawaria Javid" />
+        <div class="photo-wrap">
+          <div class="photo-frame">
+            <img src="assets/images/profile-web.jpg" alt="Portrait of Jawaria Javid" />
+          </div>
+          <div class="cred-card c1">
+            <img src="assets/logos/orgs/uet-peshawar.png" alt="" />
+            <div><strong>Published author</strong><span>ICCRIDM-2026</span></div>
+          </div>
+          <div class="cred-card c2">
+            <img src="assets/logos/orgs/oirrc-icon.png" alt="" />
+            <div><strong>Intern · OIRRC</strong><span>Sunnyvale, California</span></div>
+          </div>
+          <div class="cred-card c3">
+            <img src="assets/logos/orgs/microsoft.svg" alt="" />
+            <div><strong>Microsoft certified</strong><span>Power BI · Excel</span></div>
+          </div>
         </div>
-        <div class="float-badge b1"><img src="assets/logos/tech/flutter.svg" alt="Flutter" /></div>
-        <div class="float-badge b2"><img src="assets/logos/tech/python.svg" alt="Python" /></div>
-        <div class="float-badge b3"><img src="assets/logos/tech/firebase.svg" alt="Firebase" /></div>
-        <div class="float-badge b4"><img src="assets/logos/tech/java.svg" alt="Java" /></div>
-        <div class="float-sticker s1">🎀</div>
-        <div class="float-sticker s2">✨</div>
       </div>
     </section>
 
     <!-- Stats -->
-    <section class="stats" id="stats"></section>
+    <section class="stats" id="stats" aria-label="Highlights"></section>
 
     <!-- About -->
     <section class="section" id="about">
       <div class="section-head reveal">
-        <span class="kicker">about me</span>
-        <h2>A little bit about <em>me</em> 🌷</h2>
+        <span class="kicker">About</span>
+        <h2>Engineering ideas into <em>reliable products</em></h2>
       </div>
       <div class="about-grid">
         <div class="about-text reveal" id="aboutText"></div>
         <div class="info-cards reveal">
+          <a class="info-card" href="https://samuforge.com" target="_blank" rel="noopener">
+            <img src="assets/logos/orgs/samuforge.svg" alt="" />
+            <div><h4>Company</h4><p>Managing Director, SAMUFORGE</p></div>
+          </a>
           <div class="info-card">
-            <img src="assets/logos/orgs/uet-peshawar.png" alt="UET Peshawar logo" />
-            <div><h4>Education</h4><p>BS Computer Science<br />UET Peshawar · 2024–2028</p></div>
+            <img src="assets/logos/orgs/uet-peshawar.png" alt="" />
+            <div><h4>Education</h4><p>BS Computer Science, UET Peshawar · 2024–2028</p></div>
           </div>
           <div class="info-card">
-            <span class="info-emoji">📍</span>
-            <div><h4>Based in</h4><p>Peshawar, Pakistan</p></div>
+            <span class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <div><h4>Location &amp; local time</h4><p>Peshawar, Pakistan · <span id="localTime">--:--</span></p></div>
           </div>
           <div class="info-card">
-            <span class="info-emoji">🕰️</span>
-            <div><h4>My local time</h4><p id="localTime">--:--</p></div>
-          </div>
-          <div class="info-card">
-            <span class="info-emoji">🗣️</span>
+            <span class="info-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
             <div><h4>Languages</h4><p>English · Urdu</p></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Skills -->
-    <section class="section alt" id="skills">
+    <!-- Experience -->
+    <section class="section alt" id="experience">
       <div class="section-head reveal">
-        <span class="kicker">what I work with</span>
-        <h2>Skills &amp; <em>tools</em> 🛠️</h2>
-      </div>
-      <div class="tabs reveal" id="skillTabs" role="tablist"></div>
-      <div class="skill-grid" id="skillGrid"></div>
-    </section>
-
-    <!-- Journey -->
-    <section class="section" id="journey">
-      <div class="section-head reveal">
-        <span class="kicker">experience &amp; education</span>
-        <h2>My <em>journey</em> so far 🌸</h2>
+        <span class="kicker">Experience &amp; Education</span>
+        <h2>Leadership, research and <em>learning</em></h2>
       </div>
       <div class="timeline" id="timeline"></div>
     </section>
 
     <!-- Projects -->
-    <section class="section alt" id="projects">
+    <section class="section" id="projects">
       <div class="section-head reveal">
-        <span class="kicker">things I've built</span>
-        <h2>Projects &amp; <em>research</em> 💡</h2>
-        <p class="section-sub">Tap a card to read more.</p>
+        <span class="kicker">Projects &amp; Research</span>
+        <h2>Selected <em>work</em></h2>
+        <p class="section-sub">Filter by area, and open any project for details.</p>
       </div>
-      <div class="tabs reveal" id="projectFilters"></div>
+      <div class="tabs reveal" id="projectFilters" role="tablist"></div>
       <div class="project-grid" id="projectGrid"></div>
     </section>
 
-    <!-- Certificates -->
-    <section class="section" id="certificates">
+    <!-- Skills -->
+    <section class="section alt" id="skills">
       <div class="section-head reveal">
-        <span class="kicker">recognition</span>
-        <h2>Certificates &amp; <em>awards</em> 🏅</h2>
-        <p class="section-sub">Click a certificate to view it full size.</p>
+        <span class="kicker">Skills</span>
+        <h2>Technologies &amp; <em>tools</em></h2>
+      </div>
+      <div class="tabs reveal" id="skillTabs" role="tablist"></div>
+      <div class="skill-grid" id="skillGrid"></div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="section" id="certifications">
+      <div class="section-head reveal">
+        <span class="kicker">Certifications</span>
+        <h2>Credentials &amp; <em>recognition</em></h2>
+        <p class="section-sub">Select a certificate to view it, or verify it with the issuer.</p>
       </div>
       <div class="cert-grid" id="certGrid"></div>
-      <div class="partner-strip reveal">
+      <div class="partner-strip reveal" aria-label="Organisations">
         <img src="assets/logos/orgs/samuforge.svg" alt="SAMUFORGE" />
         <img src="assets/logos/orgs/microsoft.svg" alt="Microsoft" />
         <img src="assets/logos/orgs/coursera.svg" alt="Coursera" />
@@ -161,87 +159,61 @@
       </div>
     </section>
 
-    <!-- Guestbook -->
-    <section class="section alt" id="guestbook">
-      <div class="section-head reveal">
-        <span class="kicker">say hi</span>
-        <h2>Leave a little <em>note</em> 💌</h2>
-        <p class="section-sub">Notes are saved in your browser. Send one, or just send some love!</p>
-      </div>
-      <div class="guestbook reveal">
-        <form id="noteForm" class="note-form">
-          <input type="text" id="noteName" maxlength="30" placeholder="Your name" required />
-          <textarea id="noteMsg" maxlength="160" rows="3" placeholder="Write something sweet… (160 chars)" required></textarea>
-          <div class="note-actions">
-            <div class="mood-picker" id="moodPicker">
-              <button type="button" data-mood="💖" class="active">💖</button>
-              <button type="button" data-mood="🌸">🌸</button>
-              <button type="button" data-mood="✨">✨</button>
-              <button type="button" data-mood="🎀">🎀</button>
-              <button type="button" data-mood="☕">☕</button>
-            </div>
-            <button type="submit" class="btn btn-primary">Pin note 📌</button>
-          </div>
-        </form>
-        <div class="love-box">
-          <button class="love-btn" id="loveBtn" aria-label="Send love">💗</button>
-          <p><strong id="loveCount">0</strong> hearts sent</p>
-        </div>
-      </div>
-      <div class="notes-wall" id="notesWall"></div>
-    </section>
-
     <!-- Contact -->
-    <section class="section" id="contact">
+    <section class="section alt" id="contact">
       <div class="section-head reveal">
-        <span class="kicker">get in touch</span>
-        <h2>Let's <em>work together</em> 🤝</h2>
+        <span class="kicker">Contact</span>
+        <h2>Let’s build something <em>together</em></h2>
+        <p class="section-sub">For internships, research collaboration or SAMUFORGE client projects.</p>
       </div>
       <div class="contact-grid">
         <div class="contact-cards reveal">
           <button class="contact-card" id="copyEmail" type="button">
-            <span>📧</span><div><h4>Email</h4><p>Khanjawaria16@gmail.com</p><small>Click to copy</small></div>
+            <span class="info-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <div><h4>Email</h4><p>Khanjawaria16@gmail.com</p><small>Click to copy</small></div>
           </button>
-          <a class="contact-card" href="tel:+923421564229">
-            <span>📞</span><div><h4>Phone</h4><p>+92 342 1564229</p></div>
-          </a>
           <a class="contact-card" href="https://samuforge.com" target="_blank" rel="noopener">
-            <img src="assets/logos/orgs/samuforge.svg" alt="" class="keep" /><div><h4>Company</h4><p>SAMUFORGE · Managing Director</p><small>samuforge.com ↗</small></div>
+            <img src="assets/logos/orgs/samuforge.svg" alt="" class="keep" />
+            <div><h4>Company</h4><p>SAMUFORGE</p><small>samuforge.com ↗</small></div>
+          </a>
+          <a class="contact-card" href="tel:+923421564229">
+            <span class="info-icon"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <div><h4>Phone</h4><p>+92 342 1564229</p></div>
           </a>
           <a class="contact-card" href="https://github.com/Jawaria-Javid" target="_blank" rel="noopener">
-            <img src="assets/logos/tech/github.svg" alt="" /><div><h4>GitHub</h4><p>@Jawaria-Javid</p></div>
+            <img src="assets/logos/tech/github.svg" alt="" />
+            <div><h4>GitHub</h4><p>@Jawaria-Javid</p></div>
           </a>
-          <div class="contact-card">
-            <span>📍</span><div><h4>Location</h4><p>Peshawar, Pakistan</p></div>
-          </div>
         </div>
         <form class="contact-form reveal" id="contactForm">
           <div class="row">
-            <input type="text" id="cName" placeholder="Your name" required />
-            <input type="email" id="cEmail" placeholder="Your email" required />
+            <label>Name<input type="text" id="cName" required /></label>
+            <label>Email<input type="email" id="cEmail" required /></label>
           </div>
-          <select id="cTopic">
-            <option>Internship opportunity</option>
-            <option>Project collaboration</option>
-            <option>Research</option>
-            <option>Just saying hi 👋</option>
-          </select>
-          <textarea id="cMsg" rows="5" placeholder="Your message…" required></textarea>
-          <button type="submit" class="btn btn-primary">Send message 💌</button>
-          <p class="form-note">Opens your email app with the message ready to send.</p>
+          <label>Subject
+            <select id="cTopic">
+              <option>Internship opportunity</option>
+              <option>SAMUFORGE project enquiry</option>
+              <option>Research collaboration</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Message<textarea id="cMsg" rows="5" required></textarea></label>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="form-note">This opens your email application with the message ready to send.</p>
         </form>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>Made with 💕 by <strong>Jawaria Javid</strong> · <span id="year"></span></p>
-    <p class="footer-small">You are visitor-moment #<span id="visitCount">1</span> on this device · <a href="#home">back to top ↑</a></p>
+    <p>© <span id="year"></span> Jawaria Javid · Managing Director, <a href="https://samuforge.com" target="_blank" rel="noopener">SAMUFORGE</a></p>
+    <p class="footer-small"><a href="#home">Back to top ↑</a></p>
   </footer>
 
   <!-- Project modal -->
   <div class="modal" id="projectModal" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal-close" data-close aria-label="Close">✕</button>
       <div id="modalBody"></div>
     </div>
@@ -259,25 +231,27 @@
     </div>
   </div>
 
-  <!-- Chat assistant -->
-  <button class="chat-fab" id="chatFab" aria-label="Open chat assistant">💬</button>
+  <!-- Portfolio assistant -->
+  <button class="chat-fab" id="chatFab" aria-label="Open portfolio assistant">
+    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
   <div class="chat" id="chat" aria-hidden="true">
     <div class="chat-head">
       <img src="assets/images/profile-web.jpg" alt="" />
-      <div><strong>Ask about Jiya</strong><small>usually replies instantly ✨</small></div>
-      <button class="chat-close" id="chatClose" aria-label="Close chat">✕</button>
+      <div><strong>Portfolio assistant</strong><small>Ask about Jawaria’s work</small></div>
+      <button class="chat-close" id="chatClose" aria-label="Close assistant">✕</button>
     </div>
     <div class="chat-body" id="chatBody"></div>
     <div class="chat-quick" id="chatQuick">
-      <button>SAMUFORGE</button><button>Skills</button><button>Projects</button><button>Research</button><button>Contact</button>
+      <button>SAMUFORGE</button><button>Research</button><button>Experience</button><button>Skills</button><button>Contact</button>
     </div>
     <form class="chat-input" id="chatForm">
-      <input id="chatText" placeholder="Type a question…" autocomplete="off" />
+      <input id="chatText" placeholder="Type a question…" autocomplete="off" aria-label="Your question" />
       <button type="submit" aria-label="Send">➤</button>
     </form>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status"></div>
   <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
 
   <script src="js/data.js"></script>
