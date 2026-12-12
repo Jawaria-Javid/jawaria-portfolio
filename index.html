@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="rose">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jawaria Javid · Portfolio</title>
+  <meta name="description" content="Portfolio of Jawaria Javid — Computer Science student at UET Peshawar, Flutter developer, deep learning researcher and data analysis enthusiast." />
+  <meta property="og:title" content="Jawaria Javid · Portfolio" />
+  <meta property="og:description" content="Computer Science student · Software & Mobile App Development · AI Research" />
+  <meta property="og:image" content="assets/images/profile-web.jpg" />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-heart">💗</div>
+    <p>Loading something lovely…</p>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas id="petals" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav-logo">Jawaria<span>.</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#journey">Journey</a>
+      <a href="#projects">Projects</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#guestbook">Guestbook</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="accent-picker" role="group" aria-label="Choose accent colour">
+        <button class="dot" data-set-accent="rose" title="Rose" aria-label="Rose accent"></button>
+        <button class="dot" data-set-accent="lavender" title="Lavender" aria-label="Lavender accent"></button>
+        <button class="dot" data-set-accent="peach" title="Peach" aria-label="Peach accent"></button>
+        <button class="dot" data-set-accent="mint" title="Mint" aria-label="Mint accent"></button>
+      </div>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+      <button class="icon-btn burger" id="burger" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-text reveal">
+        <p class="greeting" id="greeting">Hello ✨</p>
+        <h1>I'm <span class="name-gradient">Jawaria Javid</span></h1>
+        <h2 class="typed-line"><span id="typed"></span><span class="caret">|</span></h2>
+        <p class="hero-sub">Computer Science student at <strong>UET Peshawar</strong> who loves building user-focused apps, exploring deep learning and turning data into meaningful insights.</p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">View my work 💼</a>
+          <a href="assets/documents/Jawaria_Javid_CV.pdf" class="btn btn-ghost" download>Download CV 📎</a>
+        </div>
+        <div class="status-pill"><span class="pulse"></span><span id="statusText">Open to internships & collaborations</span></div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="blob"></div>
+        <div class="photo-frame" id="photoFrame" title="Click me for a surprise 💕">
+          <img src="assets/images/profile-web.jpg" alt="Portrait of Jawaria Javid" />
+        </div>
+        <div class="float-badge b1"><img src="assets/logos/tech/flutter.svg" alt="Flutter" /></div>
+        <div class="float-badge b2"><img src="assets/logos/tech/python.svg" alt="Python" /></div>
+        <div class="float-badge b3"><img src="assets/logos/tech/firebase.svg" alt="Firebase" /></div>
+        <div class="float-badge b4"><img src="assets/logos/tech/java.svg" alt="Java" /></div>
+        <div class="float-sticker s1">🎀</div>
+        <div class="float-sticker s2">✨</div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats" id="stats"></section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <span class="kicker">about me</span>
+        <h2>A little bit about <em>me</em> 🌷</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal" id="aboutText"></div>
+        <div class="info-cards reveal">
+          <div class="info-card">
+            <img src="assets/logos/orgs/uet-peshawar.png" alt="UET Peshawar logo" />
+            <div><h4>Education</h4><p>BS Computer Science<br />UET Peshawar · 2024–2028</p></div>
+          </div>
+          <div class="info-card">
+            <span class="info-emoji">📍</span>
+            <div><h4>Based in</h4><p>Peshawar, Pakistan</p></div>
+          </div>
+          <div class="info-card">
+            <span class="info-emoji">🕰️</span>
+            <div><h4>My local time</h4><p id="localTime">--:--</p></div>
+          </div>
+          <div class="info-card">
+            <span class="info-emoji">🗣️</span>
+            <div><h4>Languages</h4><p>English · Urdu</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section alt" id="skills">
+      <div class="section-head reveal">
+        <span class="kicker">what I work with</span>
+        <h2>Skills &amp; <em>tools</em> 🛠️</h2>
+      </div>
+      <div class="tabs reveal" id="skillTabs" role="tablist"></div>
+      <div class="skill-grid" id="skillGrid"></div>
+    </section>
+
+    <!-- Journey -->
+    <section class="section" id="journey">
+      <div class="section-head reveal">
+        <span class="kicker">experience &amp; education</span>
+        <h2>My <em>journey</em> so far 🌸</h2>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section alt" id="projects">
+      <div class="section-head reveal">
+        <span class="kicker">things I've built</span>
+        <h2>Projects &amp; <em>research</em> 💡</h2>
+        <p class="section-sub">Tap a card to read more.</p>
+      </div>
+      <div class="tabs reveal" id="projectFilters"></div>
+      <div class="project-grid" id="projectGrid"></div>
+    </section>
+
+    <!-- Certificates -->
+    <section class="section" id="certificates">
+      <div class="section-head reveal">
+        <span class="kicker">recognition</span>
+        <h2>Certificates &amp; <em>awards</em> 🏅</h2>
+        <p class="section-sub">Click a certificate to view it full size.</p>
+      </div>
+      <div class="cert-grid" id="certGrid"></div>
+      <div class="partner-strip reveal">
+        <img src="assets/logos/orgs/microsoft.svg" alt="Microsoft" />
+        <img src="assets/logos/orgs/coursera.svg" alt="Coursera" />
+        <img src="assets/logos/orgs/uet-peshawar.png" alt="UET Peshawar" />
+        <img src="assets/logos/orgs/oirrc.png" alt="OIRRC" />
+      </div>
+    </section>
+
+    <!-- Guestbook -->
+    <section class="section alt" id="guestbook">
+      <div class="section-head reveal">
+        <span class="kicker">say hi</span>
+        <h2>Leave a little <em>note</em> 💌</h2>
+        <p class="section-sub">Notes are saved in your browser. Send one, or just send some love!</p>
+      </div>
+      <div class="guestbook reveal">
+        <form id="noteForm" class="note-form">
+          <input type="text" id="noteName" maxlength="30" placeholder="Your name" required />
+          <textarea id="noteMsg" maxlength="160" rows="3" placeholder="Write something sweet… (160 chars)" required></textarea>
+          <div class="note-actions">
+            <div class="mood-picker" id="moodPicker">
+              <button type="button" data-mood="💖" class="active">💖</button>
+              <button type="button" data-mood="🌸">🌸</button>
+              <button type="button" data-mood="✨">✨</button>
+              <button type="button" data-mood="🎀">🎀</button>
+              <button type="button" data-mood="☕">☕</button>
+            </div>
+            <button type="submit" class="btn btn-primary">Pin note 📌</button>
+          </div>
+        </form>
+        <div class="love-box">
+          <button class="love-btn" id="loveBtn" aria-label="Send love">💗</button>
+          <p><strong id="loveCount">0</strong> hearts sent</p>
+        </div>
+      </div>
+      <div class="notes-wall" id="notesWall"></div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="section-head reveal">
+        <span class="kicker">get in touch</span>
+        <h2>Let's <em>work together</em> 🤝</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-cards reveal">
+          <button class="contact-card" id="copyEmail" type="button">
+            <span>📧</span><div><h4>Email</h4><p>Khanjawaria16@gmail.com</p><small>Click to copy</small></div>
+          </button>
+          <a class="contact-card" href="tel:+923421564229">
+            <span>📞</span><div><h4>Phone</h4><p>+92 342 1564229</p></div>
+          </a>
+          <a class="contact-card" href="https://github.com/Jawaria-Javid" target="_blank" rel="noopener">
+            <img src="assets/logos/tech/github.svg" alt="" /><div><h4>GitHub</h4><p>@Jawaria-Javid</p></div>
+          </a>
+          <div class="contact-card">
+            <span>📍</span><div><h4>Location</h4><p>Peshawar, Pakistan</p></div>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm">
+          <div class="row">
+            <input type="text" id="cName" placeholder="Your name" required />
+            <input type="email" id="cEmail" placeholder="Your email" required />
+          </div>
+          <select id="cTopic">
+            <option>Internship opportunity</option>
+            <option>Project collaboration</option>
+            <option>Research</option>
+            <option>Just saying hi 👋</option>
+          </select>
+          <textarea id="cMsg" rows="5" placeholder="Your message…" required></textarea>
+          <button type="submit" class="btn btn-primary">Send message 💌</button>
+          <p class="form-note">Opens your email app with the message ready to send.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made with 💕 by <strong>Jawaria Javid</strong> · <span id="year"></span></p>
+    <p class="footer-small">You are visitor-moment #<span id="visitCount">1</span> on this device · <a href="#home">back to top ↑</a></p>
+  </footer>
+
+  <!-- Project modal -->
+  <div class="modal" id="projectModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Certificate lightbox -->
+  <div class="modal" id="lightbox" aria-hidden="true">
+    <div class="lightbox-card" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close aria-label="Close">✕</button>
+      <img id="lightboxImg" alt="" />
+      <div class="lightbox-bar">
+        <p id="lightboxTitle"></p>
+        <div id="lightboxLinks"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat assistant -->
+  <button class="chat-fab" id="chatFab" aria-label="Open chat assistant">💬</button>
+  <div class="chat" id="chat" aria-hidden="true">
+    <div class="chat-head">
+      <img src="assets/images/profile-web.jpg" alt="" />
+      <div><strong>Ask about Jiya</strong><small>usually replies instantly ✨</small></div>
+      <button class="chat-close" id="chatClose" aria-label="Close chat">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-quick" id="chatQuick">
+      <button>Skills</button><button>Projects</button><button>Research</button><button>Contact</button>
+    </div>
+    <form class="chat-input" id="chatForm">
+      <input id="chatText" placeholder="Type a question…" autocomplete="off" />
+      <button type="submit" aria-label="Send">➤</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
