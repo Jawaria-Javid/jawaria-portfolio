@@ -7,6 +7,7 @@ const PROFILE = {
   name: "Jawaria Javid",
   nickname: "Jiya",
   title: "Computer Science Student",
+  company: { name: "SAMUFORGE", role: "Managing Director", url: "https://samuforge.com", logo: "assets/logos/orgs/samuforge.svg" },
   roles: [
     "Software Developer",
     "Flutter App Developer",
@@ -25,6 +26,7 @@ const PROFILE = {
   languages: ["English", "Urdu"],
   about: [
     "I'm a Computer Science undergraduate at UET Peshawar with hands-on experience in software development, mobile application development, research and data analysis.",
+    "I'm also the Managing Director of SAMUFORGE (samuforge.com), a technology studio that engineers ideas into reality. We build mobile apps, websites and online stores, and help businesses make sense of their data with Excel and Power BI.",
     "I've set up Firebase and integrated authentication in my Flutter project ServeNear, co-authored a deep-learning research paper presented at ICCRIDM-2026, and earned Microsoft certifications in Excel and Power BI.",
     "I enjoy building reliable, user-focused applications and using data to uncover meaningful insights — with a little bit of sparkle along the way. ✨",
   ],
@@ -93,6 +95,15 @@ const SKILLS = [
 ];
 
 const TIMELINE = [
+  {
+    date: "Present",
+    title: "Managing Director",
+    org: "SAMUFORGE · samuforge.com",
+    logo: "assets/logos/orgs/samuforge.svg",
+    link: "https://samuforge.com",
+    type: "leadership",
+    text: "Leading a technology studio that engineers ideas into reality across mobile, web, data and commerce: Flutter apps, full-stack websites, online stores, and Excel / Power BI dashboards and reports for businesses.",
+  },
   {
     date: "Nov 2026",
     title: "Research Paper Author — ICCRIDM-2026",
@@ -259,12 +270,13 @@ const CERTIFICATES = [
 
 /* Little assistant — keyword → answer */
 const BOT_REPLIES = [
-  { keys: ["hi", "hello", "hey", "salam", "assalam"], answer: "Hi there! 🌸 I'm Jiya's little helper. Ask me about her skills, projects, research, internship, certificates or how to contact her!" },
+  { keys: ["hi", "hello", "hey", "salam", "assalam"], answer: "Hi there! 🌸 I'm Jiya's little helper. Ask me about her company SAMUFORGE, skills, projects, research, internship, certificates or how to contact her!" },
   { keys: ["skill", "tech", "language", "stack", "know"], answer: "Jawaria works with Java, Python, C/C++, JavaScript and Dart, builds apps in Flutter with Firebase, uses SQL/MySQL, and analyses data with Excel & Power BI. 💻" },
   { keys: ["project", "work", "built", "app", "servenear"], answer: "Highlights: ServeNear (Flutter + Firebase marketplace app), a human-vs-AI text detector (NLP, SVM, LSTM), capsule endoscopy classification (YOLOv8), and SimuEats (Java OOP). Scroll to Projects to explore! 🎀" },
   { keys: ["research", "paper", "publication", "crack", "iccridm"], answer: "She authored “Deep Learning-Based Crack Segmentation and Width Quantification for Structural Health Monitoring”, presented at ICCRIDM-2026 (UET Peshawar, 12–13 Nov 2026). 📄" },
   { keys: ["intern", "experience", "oirrc", "job"], answer: "She interned at the Ocular Imaging Research and Reading Center (OIRRC), Sunnyvale, California, from 10 July to 10 September 2025. 🌍" },
   { keys: ["certif", "course", "coursera", "microsoft", "power bi", "excel"], answer: "She holds Microsoft/Coursera certificates in Power BI and Excel data preparation, plus a Coursera project in Excel formulas — all verifiable in the Certificates section. 🏅" },
+  { keys: ["samuforge", "company", "director", "business", "studio", "agency", "service"], answer: "Jawaria is the Managing Director of SAMUFORGE (samuforge.com), a studio that builds mobile apps, websites and online stores, and turns business data into Excel & Power BI dashboards. 🚀" },
   { keys: ["study", "education", "university", "uet", "degree"], answer: "She's pursuing a BS in Computer Science at UET Peshawar (2024 – 2028). 🎓" },
   { keys: ["contact", "email", "hire", "reach", "phone", "mail"], answer: "You can email her at Khanjawaria16@gmail.com or use the contact form at the bottom of the page. She's open to internships & collaborations! 💌" },
   { keys: ["cv", "resume"], answer: "You can download her CV with the “Download CV” button at the top of the page. 📎" },

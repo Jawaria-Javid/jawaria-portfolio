@@ -157,7 +157,7 @@
   renderSkills(allSkills);
 
   /* ---------- Timeline ---------- */
-  const icons = { education: "🎓", work: "💼", research: "📄", learning: "📚" };
+  const icons = { leadership: "🚀", education: "🎓", work: "💼", research: "📄", learning: "📚" };
   TIMELINE.forEach((t) => {
     $("#timeline").append(
       el("div", { class: "tl-item reveal", "data-icon": icons[t.type] || "✨" }, [
@@ -169,6 +169,7 @@
           el("h3", { text: t.title }),
           el("p", { class: "tl-org", text: t.org }),
           el("p", { class: "txt", text: t.text }),
+          t.link ? el("a", { class: "tl-link", href: t.link, target: "_blank", rel: "noopener", text: "Visit " + t.link.replace(/^https?:\/\//, "") + " ↗" }) : null,
         ]),
       ])
     );

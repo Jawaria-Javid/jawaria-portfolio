@@ -1,6 +1,6 @@
 # 🌸 Jawaria Javid — Portfolio
 
-A living, interactive portfolio website for **Jawaria Javid**, Computer Science student at UET Peshawar.
+A living, interactive portfolio website for **Jawaria Javid**, Managing Director at [SAMUFORGE](https://samuforge.com) and Computer Science student at UET Peshawar.
 It's built with plain HTML, CSS and JavaScript, so there's no build step and it runs on GitHub Pages.
 
 ## ✨ Features
@@ -33,7 +33,7 @@ It's built with plain HTML, CSS and JavaScript, so there's no build step and it 
     │   └── previews/       # JPG previews shown on the site
     └── logos/
         ├── tech/           # Language & tool logos (devicon / Simple Icons / Wikimedia)
-        └── orgs/           # UET Peshawar, ORIC, OIRRC, Microsoft, Coursera
+        └── orgs/           # SAMUFORGE, UET Peshawar, ORIC, OIRRC, Microsoft, Coursera
 ```
 
 ## ✏️ Updating content

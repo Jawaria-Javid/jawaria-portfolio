@@ -362,7 +362,7 @@ input:focus, textarea:focus, select:focus { border-color: var(--primary); box-sh
 .contact-card:hover { transform: translateX(6px); box-shadow: var(--shadow); border-color: var(--primary); }
 .contact-card > span { font-size: 1.6rem; }
 .contact-card > img { width: 30px; height: 30px; }
-[data-theme="dark"] .contact-card > img { filter: invert(1); }
+[data-theme="dark"] .contact-card > img:not(.keep) { filter: invert(1); }
 .contact-card h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--primary-dark); }
 [data-theme="dark"] .contact-card h4 { color: var(--primary); }
 .contact-card p { font-size: .92rem; }
@@ -498,3 +498,18 @@ input:focus, textarea:focus, select:focus { border-color: var(--primary); box-sh
   .chat { right: 1rem; bottom: 5rem; }
   .to-top { left: 1rem; bottom: 1rem; }
 }
+
+/* Company badge (SAMUFORGE) */
+.company-pill {
+  display: inline-flex; align-items: center; gap: .6rem; margin: .2rem 0 1.1rem;
+  padding: .4rem 1rem .4rem .45rem; border-radius: 99px; font-size: .9rem;
+  background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow);
+  transition: transform .25s, border-color .25s;
+}
+.company-pill img { width: 30px; height: 30px; border-radius: 9px; }
+.company-pill .arrow { color: var(--primary); transition: transform .25s; }
+.company-pill:hover { transform: translateY(-3px); border-color: var(--primary); }
+.company-pill:hover .arrow { transform: translate(3px, -3px); }
+.tl-link { display: inline-block; margin-top: .5rem; font-size: .85rem; font-weight: 500; color: var(--primary-dark); }
+[data-theme="dark"] .tl-link { color: var(--primary); }
+.tl-link:hover { text-decoration: underline; }
