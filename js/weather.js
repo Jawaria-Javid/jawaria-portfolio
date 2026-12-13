@@ -165,6 +165,21 @@
     };
     ["pointerdown", "keydown", "touchstart"].forEach((e) => window.addEventListener(e, unlock, true));
 
+    // A soft two-note chime when the visitor gives her the umbrella.
+    const chime = () => {
+      if (!active()) return;
+      const t = ac.currentTime;
+      [[1318.5, 0], [1760, 0.13], [2093, 0.26]].forEach(([f, d]) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t + d);
+        g.gain.exponentialRampToValueAtTime(0.18, t + d + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.9);
+        o.connect(g).connect(master); o.start(t + d); o.stop(t + d + 1);
+      });
+    };
+    document.addEventListener("buddy:thanks", chime);
+
     return {
       update, drops, thunder,
       get on() { return on; },
@@ -378,6 +393,7 @@
     btn.innerHTML = ICONS[m];
     btn.classList.toggle("on", m !== "off");
     soundBtn.hidden = m !== "rain";
+    document.documentElement.dataset.weather = m;
     pluvio.hidden = m !== "rain";
     audio.update();
     menu.querySelectorAll("button[data-weather]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.weather === m)));

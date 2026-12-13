@@ -517,6 +517,77 @@ input:focus, textarea:focus, select:focus { border-color: var(--primary); box-sh
 .chat-input input { border: none; border-radius: 0; background: var(--card); box-shadow: none !important; }
 .chat-input button { padding: 0 1.1rem; color: var(--primary); font-size: 1rem; }
 
+/* ============ Rain buddy (chibi in the rain) ============ */
+.buddy, .buddy-umbrella { --umb1: var(--primary); --umb2: var(--lav); }
+html:not([data-weather="rain"]) .buddy, html:not([data-weather="rain"]) .buddy-umbrella { display: none; }
+.buddy { position: fixed; left: .9rem; bottom: 4.3rem; z-index: 245; width: 96px; }
+.buddy-body { display: block; width: 100%; padding: 0; cursor: pointer; filter: drop-shadow(0 6px 14px rgba(0,0,0,.25)); }
+.buddy-svg { width: 100%; height: auto; overflow: visible; }
+.buddy .st1 { stop-color: var(--umb1); } .buddy .st2 { stop-color: var(--umb2); }
+.buddy-umbrella .st1 { stop-color: var(--umb1); } .buddy-umbrella .st2 { stop-color: var(--umb2); }
+.buddy .f1 { fill: var(--umb1); } .buddy .f2 { fill: var(--umb2); } .buddy .s2 { stroke: var(--umb2); }
+.bd-shadow { fill: rgba(0, 0, 0, .22); }
+.bd-cheek { fill: #f4a3b8; opacity: .75; }
+.buddy:not(.dry) .bd-cheek { fill: #b8cdee; }
+.buddy:not(.dry) .bd-dry-only, .buddy.dry .bd-wet-only, .buddy:not(.dry) .bd-umbrella { display: none; }
+/* wet: shivering, chattering, dripping, blinking */
+.buddy:not(.dry) .buddy-svg { animation: bd-shiver 2.4s infinite; }
+@keyframes bd-shiver {
+  0%, 46%, 100% { transform: translateX(0); }
+  48%, 56%, 64%, 72% { transform: translateX(-1.6px) rotate(-.6deg); }
+  52%, 60%, 68%, 76% { transform: translateX(1.6px) rotate(.6deg); }
+}
+.bd-chatter { transform-box: fill-box; transform-origin: center; animation: bd-chatter .16s infinite alternate; }
+@keyframes bd-chatter { to { transform: scaleY(-1); } }
+.bd-brr { animation: bd-brr 2.4s infinite; opacity: 0; }
+@keyframes bd-brr { 46%, 78% { opacity: .9; } 0%, 40%, 85%, 100% { opacity: 0; } }
+.bd-blink { transform-box: fill-box; transform-origin: center; animation: bd-blink 4.5s infinite; }
+@keyframes bd-blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+.bd-drips path { animation: bd-drip 1.3s infinite ease-in; opacity: 0; }
+.bd-drips path:nth-child(2) { animation-delay: .45s; } .bd-drips path:nth-child(3) { animation-delay: .8s; } .bd-drips path:nth-child(4) { animation-delay: 1.1s; }
+@keyframes bd-drip { 0% { transform: translateY(0); opacity: .95; } 100% { transform: translateY(46px); opacity: 0; } }
+/* she leans toward the umbrella when it comes close */
+.buddy.near .buddy-svg { animation: none; transform: translateY(-4px) scale(1.06); transition: transform .2s; }
+/* dry: umbrella sways, a little hop and sparkles when rescued */
+.buddy.dry .bd-umbrella { transform-origin: 81px 100px; animation: bd-sway 3.2s ease-in-out infinite; }
+@keyframes bd-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.buddy.celebrate .buddy-svg { animation: bd-hop .55s ease-out 2; }
+.buddy.celebrate .bd-umbrella { animation: bd-pop .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes bd-hop { 40% { transform: translateY(-12px); } }
+@keyframes bd-pop { from { transform: scale(.2) rotate(-20deg); opacity: 0; } }
+.buddy-sparkles { position: absolute; inset: 0; pointer-events: none; }
+.buddy-sparkles i {
+  position: absolute; left: 50%; top: 40%; width: 8px; height: 8px; opacity: 0;
+  background: var(--grad); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+.buddy.celebrate .buddy-sparkles i { animation: bd-spark 1.1s ease-out forwards; }
+.buddy-sparkles i:nth-child(1) { --sx: -46px; --sy: -40px; } .buddy-sparkles i:nth-child(2) { --sx: 44px; --sy: -46px; }
+.buddy-sparkles i:nth-child(3) { --sx: -58px; --sy: 4px; } .buddy-sparkles i:nth-child(4) { --sx: 56px; --sy: 0; }
+.buddy-sparkles i:nth-child(5) { --sx: -26px; --sy: -66px; } .buddy-sparkles i:nth-child(6) { --sx: 24px; --sy: -70px; }
+.buddy-sparkles i:nth-child(7) { --sx: -40px; --sy: 34px; } .buddy-sparkles i:nth-child(8) { --sx: 42px; --sy: 30px; }
+@keyframes bd-spark { 0% { opacity: 1; transform: translate(-50%, -50%) scale(.4); } 100% { opacity: 0; transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(1.3) rotate(90deg); } }
+/* speech bubble */
+.buddy-bubble {
+  position: absolute; left: 4px; bottom: calc(100% + 6px); width: max-content; max-width: 200px;
+  padding: .5rem .75rem; border-radius: 14px 14px 14px 4px; font-size: .8rem; font-weight: 500; line-height: 1.4;
+  background: var(--card); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+  opacity: 0; transform: translateY(6px) scale(.96); transform-origin: bottom left; transition: opacity .25s, transform .25s; pointer-events: none;
+}
+.buddy-bubble.show { opacity: 1; transform: none; }
+/* the closed umbrella lying beside her */
+.buddy-umbrella {
+  --dx: 0px; --dy: 0px;
+  position: fixed; left: calc(.9rem + 104px); bottom: 4.4rem; z-index: 246; width: 34px; padding: 0;
+  cursor: grab; touch-action: none; filter: drop-shadow(0 4px 8px rgba(0,0,0,.3));
+  transform: translate(var(--dx), var(--dy)) rotate(-28deg); transform-origin: 50% 80%;
+  transition: transform .45s cubic-bezier(.3, 1.3, .5, 1);
+  animation: bd-wiggle 3s ease-in-out infinite;
+}
+.buddy-umbrella svg { width: 100%; height: auto; }
+.buddy-umbrella.dragging { cursor: grabbing; transition: none; animation: none; transform: translate(var(--dx), var(--dy)) rotate(0deg) scale(1.1); z-index: 400; }
+@keyframes bd-wiggle { 0%, 80%, 100% { rotate: 0deg; } 84% { rotate: -8deg; } 88% { rotate: 7deg; } 92% { rotate: -4deg; } }
+.buddy-umbrella[hidden] { display: none; }
+
 /* Toast & to-top */
 .toast {
   position: fixed; left: 50%; bottom: 2rem; z-index: 400; transform: translate(-50%, 120px);
@@ -587,6 +658,9 @@ input:focus, textarea:focus, select:focus { border-color: var(--primary); box-sh
   .chat { right: 1rem; bottom: 4.8rem; }
   .to-top { left: 1rem; bottom: 1rem; }
   .sound-btn { left: 1rem; bottom: 1rem; }
+  .buddy { width: 76px; left: .5rem; bottom: 3.7rem; }
+  .buddy-umbrella { width: 27px; left: calc(.5rem + 82px); bottom: 3.8rem; }
+  .buddy-bubble { max-width: 170px; font-size: .75rem; }
   .sound-btn:not([hidden]) ~ .to-top { left: calc(1rem + 50px); }
 }
 @media (prefers-reduced-motion: reduce) {
