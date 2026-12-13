@@ -60,7 +60,7 @@
     paletteBtn.setAttribute("aria-expanded", String(open));
   };
   applyPalette(store.get("palette", "rose"));
-  paletteBtn.addEventListener("click", (e) => { e.stopPropagation(); setPaletteMenu(!paletteMenu.classList.contains("open")); });
+  paletteBtn.addEventListener("click", () => { setPaletteMenu(!paletteMenu.classList.contains("open")); });
   paletteMenu.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-pick]");
     if (!b) return;
@@ -69,7 +69,7 @@
     setPaletteMenu(false);
     toast(b.textContent.trim() + " theme");
   });
-  document.addEventListener("click", (e) => { if (!e.target.closest(".palette")) setPaletteMenu(false); });
+  document.addEventListener("click", (e) => { if (!e.target.closest("#paletteBtn, #paletteMenu")) setPaletteMenu(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setPaletteMenu(false); });
 
   $("#year").textContent = new Date().getFullYear();

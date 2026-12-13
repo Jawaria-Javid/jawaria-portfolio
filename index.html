@@ -23,6 +23,7 @@
   </script>
 </head>
 <body>
+  <canvas id="weatherFx" aria-hidden="true" hidden></canvas>
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- Navigation -->
@@ -44,6 +45,16 @@
           <button role="menuitemradio" data-pick="lilac"><span class="swatch lilac"></span>Lilac</button>
           <button role="menuitemradio" data-pick="coral"><span class="swatch coral"></span>Coral</button>
           <button role="menuitemradio" data-pick="mint"><span class="swatch mint"></span>Mint</button>
+        </div>
+      </div>
+      <div class="palette" id="weatherWrap">
+        <button class="icon-btn" id="weatherBtn" aria-label="Weather effect" title="Weather effect" aria-haspopup="true" aria-expanded="false"></button>
+        <div class="palette-menu" id="weatherMenu" role="menu" aria-label="Weather effects">
+          <button role="menuitemradio" data-weather="off">Off</button>
+          <button role="menuitemradio" data-weather="rain">Rain</button>
+          <button role="menuitemradio" data-weather="sun">Sunny</button>
+          <button role="menuitemradio" data-weather="snow">Winter</button>
+          <button role="menuitemradio" data-weather="leaves">Autumn</button>
         </div>
       </div>
       <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
@@ -288,5 +299,6 @@
   <script src="js/vendor/matter.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/weather.js"></script>
 </body>
 </html>
