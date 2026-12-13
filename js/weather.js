@@ -9,11 +9,13 @@
   const canvas = document.getElementById("weatherFx");
   const btn = document.getElementById("weatherBtn");
   const menu = document.getElementById("weatherMenu");
-  if (!canvas || !btn || !menu) return;
+  const soundBtn = document.getElementById("soundBtn");
+  if (!canvas || !btn || !menu || !soundBtn) return;
 
   // Animated effects are skipped entirely for people who ask for less motion.
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.getElementById("weatherWrap").hidden = true;
+    if (soundBtn) soundBtn.hidden = true;
     return;
   }
 
@@ -48,15 +50,140 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
 
+  /* ---------- sound ----------
+     All sounds are generated here with the Web Audio API, so there are
+     no audio files to download or license. Browsers only allow sound
+     after the visitor interacts with the page, so it starts on the
+     first click, tap or key press. */
+  const audio = (() => {
+    const SOUND_KEY = "jj_sound";
+    let on = true, unlocked = false, ac = null, master = null, rainBus = null, dropBuf = null;
+    try { const v = JSON.parse(localStorage.getItem(SOUND_KEY)); if (v === false) on = false; } catch {}
+
+    const noiseBuffer = (seconds, brown) => {
+      const len = Math.floor(ac.sampleRate * seconds), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        if (brown) { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else d[i] = w;
+      }
+      return buf;
+    };
+
+    const init = () => {
+      if (ac) return true;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      ac = new AC();
+      master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+      // Steady rain: looped noise, shaped into a soft hiss with a low "roar" underneath.
+      rainBus = ac.createGain(); rainBus.gain.value = 0; rainBus.connect(master);
+      const loop = ac.createBufferSource(); loop.buffer = noiseBuffer(3, false); loop.loop = true;
+      const hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 500;
+      const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 5200;
+      const hiss = ac.createGain(); hiss.gain.value = 0.22;
+      loop.connect(hp).connect(lp).connect(hiss).connect(rainBus);
+      const roarSrc = ac.createBufferSource(); roarSrc.buffer = noiseBuffer(4, true); roarSrc.loop = true;
+      const roarLp = ac.createBiquadFilter(); roarLp.type = "lowpass"; roarLp.frequency.value = 450;
+      const roar = ac.createGain(); roar.gain.value = 0.5;
+      roarSrc.connect(roarLp).connect(roar).connect(rainBus);
+      loop.start(); roarSrc.start();
+      // A tiny decaying click, reused for individual drops.
+      const n = Math.floor(ac.sampleRate * 0.04);
+      dropBuf = ac.createBuffer(1, n, ac.sampleRate);
+      const d = dropBuf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (n * 0.12));
+      return true;
+    };
+
+    const active = () => ac && unlocked && on && mode === "rain" && !document.hidden;
+
+    const update = () => {
+      const want = on && unlocked && mode === "rain" && !document.hidden;
+      if (!ac && !(want && init())) return;
+      const t = ac.currentTime;
+      if (want) ac.resume();
+      master.gain.cancelScheduledValues(t);
+      master.gain.setTargetAtTime(want ? 0.9 : 0, t, want ? 0.6 : 0.25);
+      rainBus.gain.setTargetAtTime(mode === "rain" ? 1 : 0, t, 0.4);
+      if (!want) setTimeout(() => { if (ac && !active()) ac.suspend(); }, 1500);
+    };
+
+    // Individual drops hitting nearby surfaces, a few dozen a second.
+    const drops = (dt) => {
+      if (!active()) return;
+      let n = 34 * dt;
+      while (n > 0) {
+        if (Math.random() < n) {
+          const src = ac.createBufferSource(); src.buffer = dropBuf;
+          src.playbackRate.value = rand(0.6, 1.6);
+          const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = rand(1400, 5200); bp.Q.value = rand(2, 7);
+          const g = ac.createGain(); g.gain.value = rand(0.05, 0.22);
+          src.connect(bp).connect(g).connect(rainBus);
+          src.start(ac.currentTime + rand(0, dt));
+        }
+        n -= 1;
+      }
+    };
+
+    // Thunder: an optional sharp crack, then a long, uneven low rumble.
+    const thunder = (delay, power) => {
+      if (!active()) return;
+      power = Math.max(0.35, Math.min(1.2, power));
+      const t0 = ac.currentTime + delay, dur = rand(4.5, 7);
+      const len = Math.floor(ac.sampleRate * dur), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+      const f1 = rand(0.8, 2.2), f2 = rand(2.5, 5), p1 = rand(0, 6), p2 = rand(0, 6);
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const tt = i / ac.sampleRate;
+        last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
+        const swell = 0.55 + 0.3 * Math.sin(tt * f1 * 6.28 + p1) + 0.15 * Math.sin(tt * f2 * 6.28 + p2);
+        d[i] = last * 3.5 * (1 - Math.exp(-tt / 0.12)) * Math.exp(-tt / (dur * 0.3)) * swell;
+      }
+      const rumble = ac.createBufferSource(); rumble.buffer = buf;
+      const lp = ac.createBiquadFilter(); lp.type = "lowpass";
+      lp.frequency.setValueAtTime(380, t0); lp.frequency.exponentialRampToValueAtTime(110, t0 + dur);
+      const g = ac.createGain(); g.gain.value = 1.6 * power;
+      rumble.connect(lp).connect(g).connect(master);
+      rumble.start(t0);
+      if (power > 0.75) {
+        const crack = ac.createBufferSource(); crack.buffer = noiseBuffer(0.6, false);
+        const cl = ac.createBiquadFilter(); cl.type = "lowpass"; cl.frequency.value = 2400;
+        const cg = ac.createGain();
+        cg.gain.setValueAtTime(0.0001, t0); cg.gain.exponentialRampToValueAtTime(0.5 * power, t0 + 0.015);
+        cg.gain.exponentialRampToValueAtTime(0.001, t0 + 0.55);
+        crack.connect(cl).connect(cg).connect(master);
+        crack.start(t0);
+      }
+    };
+
+    const unlock = () => {
+      if (unlocked) return;
+      unlocked = true;
+      ["pointerdown", "keydown", "touchstart"].forEach((e) => window.removeEventListener(e, unlock, true));
+      update();
+    };
+    ["pointerdown", "keydown", "touchstart"].forEach((e) => window.addEventListener(e, unlock, true));
+
+    return {
+      update, drops, thunder,
+      get on() { return on; },
+      set on(v) { on = v; try { localStorage.setItem(SOUND_KEY, JSON.stringify(v)); } catch {} update(); },
+    };
+  })();
+
   /* ---------- particle factories ---------- */
   const LEAF_COLORS = ["#d9622b", "#e8902f", "#c2410c", "#f2b33d", "#a8432a", "#c98a1a"];
   const make = {
-    rain: (init) => ({ x: rand(-W * 0.2, W), y: init ? rand(-H, H) : rand(-80, -20), len: rand(14, 26), v: rand(900, 1300), w: rand(1, 1.6) }),
+    rain: (init) => {
+      const near = Math.random() < 0.35; // near drops are longer, faster and thicker
+      return { x: rand(-W * 0.3, W), y: init ? rand(-H, H) : rand(-120, -20), near, len: near ? rand(26, 40) : rand(12, 22), v: near ? rand(1500, 1900) : rand(1000, 1300) };
+    },
     snow: (init) => ({ x: rand(0, W), y: init ? rand(-H, H) : rand(-30, -5), r: rand(1.3, 4.2), v: rand(28, 75), ph: rand(0, 6.28), amp: rand(12, 40), sp: rand(0.6, 1.5) }),
     leaves: (init) => ({ x: rand(-40, W), y: init ? rand(-H, H) : rand(-60, -20), s: rand(8, 15), v: rand(45, 95), ph: rand(0, 6.28), amp: rand(30, 70), sp: rand(0.5, 1.2), rot: rand(0, 6.28), vr: rand(-2.2, 2.2), flip: rand(0, 6.28), c: LEAF_COLORS[(Math.random() * LEAF_COLORS.length) | 0] }),
     sun: () => ({ x: rand(0, W), y: rand(0, H), r: rand(1, 2.6), v: rand(6, 18), ph: rand(0, 6.28), sp: rand(0.4, 1.1) }),
   };
-  const COUNT = { rain: 170, snow: 140, leaves: 34, sun: 45 };
+  const COUNT = { rain: 430, snow: 140, leaves: 34, sun: 45 };
   const makeGlassDrop = () => ({ x: rand(0, W), y: rand(0, H * 0.9), r: rand(2.5, 7), v: 0, wait: rand(0.5, 6), life: rand(6, 14) });
 
   const setup = () => {
@@ -64,24 +191,82 @@
     if (mode === "off") return;
     const n = Math.round(COUNT[mode] * scale());
     for (let i = 0; i < n; i++) parts.push(make[mode](true));
-    if (mode === "rain") for (let i = 0; i < Math.round(26 * scale()); i++) glass.push(makeGlassDrop());
+    if (mode === "rain") for (let i = 0; i < Math.round(42 * scale()); i++) glass.push(makeGlassDrop());
+    storm.next = rand(2.5, 5); storm.age = -1; storm.bolt = null;
+  };
+
+  /* ---------- thunderstorm ---------- */
+  const storm = { next: 4, age: -1, bolt: null };
+  // A jagged bolt from the top of the screen, with a few thinner branches.
+  const makeBolt = () => {
+    const lines = [];
+    const walk = (x, y, endY, width, depth) => {
+      const pts = [[x, y]];
+      while (y < endY) {
+        y += rand(14, 34); x += rand(-26, 26);
+        pts.push([x, y]);
+        if (depth < 2 && Math.random() < 0.13) walk(x, y, y + rand(60, 180), width * 0.5, depth + 1);
+      }
+      lines.push({ pts, width });
+    };
+    walk(rand(W * 0.12, W * 0.88), -10, rand(H * 0.45, H * 0.85), 2.6, 0);
+    return lines;
+  };
+  // Brightness over the strike: flash, flicker, flash, then fade (well under 3 flashes a second).
+  const flashLevel = (a) => (a < 0.07 ? 1 : a < 0.15 ? 0.15 : a < 0.24 ? 0.75 : Math.max(0, 0.75 * Math.exp(-(a - 0.24) * 5)));
+  const drawStorm = (dt, dark) => {
+    storm.next -= dt;
+    if (storm.next <= 0 && storm.age < 0) {
+      storm.age = 0; storm.bolt = makeBolt();
+      const delay = rand(0.15, 1.6); // shorter gap = closer strike = louder crack
+      audio.thunder(delay, 1.25 - delay * 0.45);
+      storm.next = rand(7, 16);
+    }
+    if (storm.age < 0) return;
+    storm.age += dt;
+    const f = flashLevel(storm.age);
+    if (storm.age > 1.2) { storm.age = -1; storm.bolt = null; return; }
+    ctx.fillStyle = `rgba(232, 238, 255, ${(dark ? 0.2 : 0.32) * f})`;
+    ctx.fillRect(0, 0, W, H);
+    if (storm.bolt && storm.age < 0.5) {
+      ctx.save();
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.shadowColor = "rgba(170, 195, 255, 0.95)"; ctx.shadowBlur = 22;
+      storm.bolt.forEach(({ pts, width }) => {
+        ctx.strokeStyle = `rgba(255, 255, 255, ${Math.min(1, f * 1.3)})`;
+        ctx.lineWidth = width;
+        ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
+      });
+      ctx.restore();
+    }
   };
 
   /* ---------- drawing ---------- */
   const drawRain = (dt) => {
     const dark = isDark();
-    const wind = 0.16;
-    ctx.strokeStyle = dark ? "rgba(185, 205, 255, 0.38)" : "rgba(90, 115, 160, 0.32)";
+    const wind = 0.2;
+    // Stormy dimming, so the lightning has something to light up.
+    ctx.fillStyle = dark ? "rgba(6, 8, 20, 0.28)" : "rgba(40, 52, 85, 0.13)";
+    ctx.fillRect(0, 0, W, H);
+    drawStorm(dt, dark);
     ctx.lineCap = "round";
+    // Two passes (far, then near) so each layer is one stroke call.
+    const far = new Path2D(), near = new Path2D();
     parts.forEach((p, i) => {
       p.y += p.v * dt; p.x += p.v * wind * dt;
-      ctx.lineWidth = p.w;
-      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.len * wind, p.y - p.len); ctx.stroke();
+      const path = p.near ? near : far;
+      path.moveTo(p.x, p.y); path.lineTo(p.x - p.len * wind, p.y - p.len);
       if (p.y > H) {
-        if (Math.random() < 0.35) splashes.push({ x: p.x, y: H - rand(2, 10), age: 0 });
+        if (Math.random() < 0.3) splashes.push({ x: p.x, y: H - rand(2, 12), age: 0 });
         parts[i] = make.rain(false);
       }
     });
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = dark ? "rgba(175, 195, 245, 0.3)" : "rgba(80, 100, 145, 0.26)";
+    ctx.stroke(far);
+    ctx.lineWidth = 1.7;
+    ctx.strokeStyle = dark ? "rgba(200, 215, 255, 0.5)" : "rgba(70, 92, 140, 0.42)";
+    ctx.stroke(near);
     // Splashes where drops hit the bottom of the screen.
     ctx.lineWidth = 1;
     splashes = splashes.filter((s) => (s.age += dt) < 0.35);
@@ -175,6 +360,7 @@
     last = now; time += dt;
     ctx.clearRect(0, 0, W, H);
     DRAW[mode](dt);
+    if (mode === "rain") audio.drops(dt);
     raf = requestAnimationFrame(frame);
   };
 
@@ -191,9 +377,23 @@
     start();
     btn.innerHTML = ICONS[m];
     btn.classList.toggle("on", m !== "off");
+    soundBtn.hidden = m !== "rain";
+    audio.update();
     menu.querySelectorAll("button[data-weather]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.weather === m)));
     if (save) { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch {} }
   };
+
+  /* ---------- sound button ---------- */
+  const SPEAKER = svg('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>');
+  const MUTED = svg('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>');
+  const paintSound = () => {
+    soundBtn.innerHTML = audio.on ? SPEAKER : MUTED;
+    soundBtn.setAttribute("aria-pressed", String(audio.on));
+    soundBtn.setAttribute("aria-label", audio.on ? "Mute rain and thunder sounds" : "Play rain and thunder sounds");
+    soundBtn.title = audio.on ? "Sound on (click to mute)" : "Sound off (click to play)";
+  };
+  soundBtn.addEventListener("click", () => { audio.on = !audio.on; paintSound(); });
+  paintSound();
 
   /* ---------- menu ---------- */
   const setOpen = (open) => { menu.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); };
@@ -212,10 +412,11 @@
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => { resize(); setup(); }, 150);
   });
-  document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+  document.addEventListener("visibilitychange", () => { document.hidden ? stop() : start(); audio.update(); });
 
   resize();
-  let saved = "off";
-  try { saved = JSON.parse(localStorage.getItem(KEY)) || "off"; } catch {}
+  // First-time visitors get the thunderstorm; after that, their own choice.
+  let saved = "rain";
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || "rain"; } catch {}
   setMode(saved, false);
 })();

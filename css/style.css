@@ -519,6 +519,16 @@ input:focus, textarea:focus, select:focus { border-color: var(--primary); box-sh
   opacity: 0; visibility: hidden; transform: translateY(16px); transition: all .25s;
 }
 .to-top.show { opacity: 1; visibility: visible; transform: none; }
+/* Rain/thunder sound toggle; the back-to-top button sits beside it */
+.sound-btn {
+  position: fixed; left: 1.5rem; bottom: 1.5rem; z-index: 240; width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--primary);
+  background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.sound-btn:hover { border-color: var(--primary); }
+.sound-btn[aria-pressed="false"] { color: var(--muted); }
+.sound-btn[hidden] { display: none; }
+.sound-btn:not([hidden]) ~ .to-top { left: calc(1.5rem + 52px); }
 
 /* ============ Responsive ============ */
 @media (max-width: 1080px) {
@@ -565,6 +575,8 @@ input:focus, textarea:focus, select:focus { border-color: var(--primary); box-sh
   .chat-fab { right: 1rem; bottom: 1rem; width: 50px; height: 50px; }
   .chat { right: 1rem; bottom: 4.8rem; }
   .to-top { left: 1rem; bottom: 1rem; }
+  .sound-btn { left: 1rem; bottom: 1rem; }
+  .sound-btn:not([hidden]) ~ .to-top { left: calc(1rem + 50px); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
