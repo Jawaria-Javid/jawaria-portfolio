@@ -378,10 +378,14 @@
     btn.innerHTML = ICONS[m];
     btn.classList.toggle("on", m !== "off");
     soundBtn.hidden = m !== "rain";
+    pluvio.hidden = m !== "rain";
     audio.update();
     menu.querySelectorAll("button[data-weather]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.weather === m)));
     if (save) { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch {} }
   };
+
+  /* ---------- "pluviophile" label (shown while it rains) ---------- */
+  const pluvio = document.getElementById("pluvio");
 
   /* ---------- sound button ---------- */
   const SPEAKER = svg('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>');

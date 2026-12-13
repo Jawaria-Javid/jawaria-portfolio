@@ -40,7 +40,7 @@
     root.dataset.theme = t;
     $("#themeToggle").innerHTML = t === "dark" ? SUN : MOON;
   };
-  applyTheme(store.get("theme", "light"));
+  applyTheme(store.get("theme", "dark"));
   $("#themeToggle").addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     applyTheme(next);

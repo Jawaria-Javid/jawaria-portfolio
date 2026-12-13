@@ -109,6 +109,17 @@ svg { display: block; }
 
 .scroll-progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; z-index: 200; background: var(--grad); }
 
+/* ============ Pluviophile note ============ */
+.pluvio {
+  position: relative; z-index: 101; display: flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .4rem 1.2rem; line-height: 1.4; color: var(--text);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--lav-soft) 85%, var(--bg)), color-mix(in srgb, var(--primary-soft) 85%, var(--bg)));
+  border-bottom: 1px solid var(--border);
+}
+.pluvio[hidden] { display: none; }
+.pluvio-ico { color: var(--primary); flex-shrink: 0; }
+.pluvio strong { font-family: var(--font-head); font-style: italic; font-size: 1.05rem; letter-spacing: .01em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
 /* ============ Nav ============ */
 .nav {
   position: sticky; top: 0; z-index: 100;
