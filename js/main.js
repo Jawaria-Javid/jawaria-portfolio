@@ -113,21 +113,149 @@
     onSelect(items[0]);
   };
 
-  /* ---------- Skills ---------- */
+  /* ---------- Skills: physics playground ----------
+     Each skill is a block that falls into the box. Blocks can be
+     picked up, thrown and stacked. Without Matter.js, or with reduced
+     motion, the same blocks are shown as a plain grid. */
   const skillGrid = $("#skillGrid");
+  const canPlay = typeof Matter !== "undefined" && !reduceMotion;
+  if (!canPlay) skillGrid.classList.add("static");
+
+  const play = { engine: null, items: [], raf: 0, visible: false, timers: [], width: 0 };
+
+  const stopWorld = () => {
+    cancelAnimationFrame(play.raf);
+    play.raf = 0;
+    play.timers.forEach(clearTimeout);
+    play.timers = [];
+    if (play.engine) Matter.Engine.clear(play.engine);
+    play.engine = null;
+    play.items = [];
+  };
+
+  const loop = () => {
+    Matter.Engine.update(play.engine, 1000 / 60);
+    play.items.forEach(({ body, node, w, h, live }) => {
+      if (!live) return;
+      const { x, y } = body.position;
+      node.style.transform = `translate(${x - w / 2}px, ${y - h / 2}px) rotate(${body.angle}rad)`;
+    });
+    play.raf = play.visible ? requestAnimationFrame(loop) : 0;
+  };
+
+  const startLoop = () => { if (play.engine && !play.raf && play.visible) play.raf = requestAnimationFrame(loop); };
+
+  const buildWorld = (cards) => {
+    stopWorld();
+    const { Engine, Bodies, Composite, Body } = Matter;
+    const W = skillGrid.clientWidth, H = skillGrid.clientHeight, T = 200;
+    play.width = W;
+    const engine = Engine.create();
+    engine.gravity.y = 1;
+    play.engine = engine;
+    Composite.add(engine.world, [
+      Bodies.rectangle(W / 2, H + T / 2, W + T * 2, T, { isStatic: true, friction: 0.9 }),
+      Bodies.rectangle(-T / 2, H / 2, T, H * 3, { isStatic: true }),
+      Bodies.rectangle(W + T / 2, H / 2, T, H * 3, { isStatic: true }),
+      Bodies.rectangle(W / 2, -T / 2, W + T * 2, T, { isStatic: true }),
+    ]);
+    cards.forEach((node, i) => {
+      const w = node.offsetWidth, h = node.offsetHeight;
+      const x = w / 2 + 8 + Math.random() * Math.max(1, W - w - 16);
+      const body = Bodies.rectangle(x, h / 2 + 4, w, h, {
+        chamfer: { radius: 12 }, friction: 0.6, frictionAir: 0.012, restitution: 0.15, density: 0.002,
+      });
+      Body.setAngle(body, (Math.random() - 0.5) * 0.5);
+      body.node = node;
+      const item = { body, node, w, h };
+      play.items.push(item);
+      node.style.transform = `translate(${x - w / 2}px, ${-h - 20}px)`;
+      // Drop the blocks one after another so they rain into the box.
+      play.timers.push(setTimeout(() => {
+        Composite.add(engine.world, body);
+        item.live = true;
+        node.classList.add("in");
+      }, 120 + i * 90));
+    });
+    startLoop();
+  };
+
+  // Pick up / throw: a spring from the pointer to the grabbed point of the block.
+  let grab = null;
+  const localPoint = (e) => {
+    const r = skillGrid.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+  skillGrid.addEventListener("pointerdown", (e) => {
+    if (!play.engine) return;
+    const node = e.target.closest(".skill");
+    const item = node && play.items.find((it) => it.node === node);
+    if (!item || !item.live) return;
+    e.preventDefault();
+    const p = localPoint(e), b = item.body;
+    const c = Matter.Constraint.create({
+      pointA: p, bodyB: b, pointB: { x: p.x - b.position.x, y: p.y - b.position.y },
+      angleB: b.angle, stiffness: 0.12, damping: 0.08, length: 0,
+    });
+    Matter.Composite.add(play.engine.world, c);
+    grab = { c, node, id: e.pointerId };
+    node.setPointerCapture(e.pointerId);
+    node.classList.add("held");
+    skillGrid.classList.add("grabbing");
+  });
+  const release = (e) => {
+    if (!grab || e.pointerId !== grab.id) return;
+    if (play.engine) Matter.Composite.remove(play.engine.world, grab.c);
+    grab.node.classList.remove("held");
+    skillGrid.classList.remove("grabbing");
+    grab = null;
+  };
+  skillGrid.addEventListener("pointermove", (e) => {
+    if (grab && e.pointerId === grab.id) grab.c.pointA = localPoint(e);
+  });
+  skillGrid.addEventListener("pointerup", release);
+  skillGrid.addEventListener("pointercancel", release);
+
+  let currentSkills = [];
+  const renderSkills = (items) => {
+    currentSkills = items;
+    if (grab) release({ pointerId: grab.id });
+    stopWorld();
+    skillGrid.innerHTML = "";
+    const cards = items.map((s, i) => {
+      const icon = s.logo ? el("img", { src: s.logo, alt: "", draggable: "false" }) : el("span", { class: "dot" });
+      const card = el("div", { class: "skill", role: "listitem" }, [icon, el("span", { text: s.name })]);
+      if (!canPlay) card.style.animationDelay = i * 25 + "ms";
+      skillGrid.append(card);
+      return card;
+    });
+    if (!canPlay) return;
+    // Wait for icons so every block is measured at its final size.
+    Promise.all($$("img", skillGrid).map((img) => img.complete ? 0 : new Promise((r) => { img.onload = img.onerror = r; })))
+      .then(() => { if (currentSkills === items) buildWorld(cards); });
+  };
+
   makeTabs(
     $("#skillTabs"),
     [{ label: "All", items: SKILLS.flatMap((c) => c.items) }, ...SKILLS.map((c) => ({ label: c.category, items: c.items }))],
-    (cat) => {
-      skillGrid.innerHTML = "";
-      cat.items.forEach((s, i) => {
-        const icon = s.logo ? el("img", { src: s.logo, alt: "", loading: "lazy" }) : el("span", { class: "dot" });
-        const card = el("div", { class: "skill" }, [icon, el("span", { text: s.name })]);
-        card.style.animationDelay = i * 25 + "ms";
-        skillGrid.append(card);
-      });
-    }
+    (cat) => renderSkills(cat.items)
   );
+
+  if (canPlay) {
+    $("#skillsReset").addEventListener("click", () => renderSkills(currentSkills));
+    new IntersectionObserver(([entry]) => {
+      play.visible = entry.isIntersecting;
+      startLoop();
+    }).observe(skillGrid);
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { if (skillGrid.clientWidth !== play.width) renderSkills(currentSkills); }, 250);
+    });
+  } else {
+    $("#skillsReset").hidden = true;
+    $("#skillsHint").hidden = true;
+  }
 
   /* ---------- Timeline ---------- */
   TIMELINE.forEach((t) => {

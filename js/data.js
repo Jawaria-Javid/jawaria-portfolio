@@ -52,16 +52,16 @@ const SKILLS = [
       { name: "Flutter", logo: "assets/logos/tech/flutter.svg" },
       { name: "HTML5", logo: "assets/logos/tech/html5.svg" },
       { name: "CSS3", logo: "assets/logos/tech/css3.svg" },
-      { name: "Mobile UI Development" },
+      { name: "Mobile UI Development", logo: "assets/logos/tech/mobile-ui.svg" },
     ],
   },
   {
     category: "Backend & Database",
     items: [
       { name: "Firebase", logo: "assets/logos/tech/firebase.svg" },
-      { name: "Firebase Authentication" },
+      { name: "Firebase Authentication", logo: "assets/logos/tech/firebase-auth.svg" },
       { name: "MySQL", logo: "assets/logos/tech/mysql.svg" },
-      { name: "SQL" },
+      { name: "SQL", logo: "assets/logos/tech/sql.svg" },
     ],
   },
   {
@@ -72,7 +72,7 @@ const SKILLS = [
       { name: "Deep Learning", logo: "assets/logos/tech/pytorch.svg" },
       { name: "Machine Learning", logo: "assets/logos/tech/tensorflow.svg" },
       { name: "Computer Vision", logo: "assets/logos/tech/opencv.svg" },
-      { name: "NLP" },
+      { name: "NLP", logo: "assets/logos/tech/nlp.svg" },
     ],
   },
   {
@@ -80,11 +80,11 @@ const SKILLS = [
     items: [
       { name: "Git", logo: "assets/logos/tech/git.svg" },
       { name: "GitHub", logo: "assets/logos/tech/github.svg" },
-      { name: "OOP" },
-      { name: "Data Structures & Algorithms" },
-      { name: "Operating Systems" },
-      { name: "Networking" },
-      { name: "Cybersecurity Basics" },
+      { name: "OOP", logo: "assets/logos/tech/oop.svg" },
+      { name: "Data Structures & Algorithms", logo: "assets/logos/tech/dsa.svg" },
+      { name: "Operating Systems", logo: "assets/logos/tech/operating-systems.svg" },
+      { name: "Networking", logo: "assets/logos/tech/networking.svg" },
+      { name: "Cybersecurity Basics", logo: "assets/logos/tech/cybersecurity.svg" },
     ],
   },
 ];

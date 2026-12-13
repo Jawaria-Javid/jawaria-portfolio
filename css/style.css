@@ -283,8 +283,33 @@ a.info-card:hover { border-color: var(--primary); }
 .more { margin-top: 1.1rem; font-size: .85rem; font-weight: 600; color: var(--primary); }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } }
 
-/* Skills */
-.skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .8rem; max-width: 1000px; margin: 0 auto; }
+/* Skills: physics playground */
+.skill-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; max-width: 1100px; margin: -1rem auto .9rem; }
+.skill-hint { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); }
+.skill-hint::before { content: "// "; color: var(--lav); }
+.skill-grid {
+  position: relative; max-width: 1100px; height: 540px; margin: 0 auto; overflow: hidden;
+  border-radius: 24px; border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--primary-soft) 90%, transparent), transparent 45%),
+    radial-gradient(circle at 85% 80%, var(--lav-soft), transparent 50%),
+    var(--card);
+  user-select: none; -webkit-user-select: none;
+}
+.skill-grid .skill {
+  position: absolute; left: 0; top: 0; width: max-content; max-width: 210px; opacity: 0;
+  cursor: grab; touch-action: none; animation: none; will-change: transform;
+  box-shadow: 0 6px 16px -8px rgba(80, 40, 90, .35);
+  transition: opacity .3s, border-color .2s, box-shadow .2s;
+}
+.skill-grid .skill.in { opacity: 1; }
+.skill-grid .skill:hover { transform: none; }
+.skill-grid .skill.held { cursor: grabbing; border-color: var(--primary); box-shadow: 0 16px 30px -10px color-mix(in srgb, var(--primary) 60%, transparent); z-index: 5; }
+.skill-grid.grabbing, .skill-grid.grabbing .skill { cursor: grabbing; }
+.skill-grid .skill img { pointer-events: none; }
+/* fallback: plain grid */
+.skill-grid.static { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .8rem; height: auto; overflow: visible; border: 0; background: none; max-width: 1000px; }
+.skill-grid.static .skill { position: static; width: auto; max-width: none; opacity: 1; cursor: default; box-shadow: none; animation: fadeUp .35s backwards; }
 .skill {
   display: flex; align-items: center; gap: .7rem; padding: .85rem 1rem; border-radius: 12px;
   background: var(--card); border: 1px solid var(--border); font-size: .88rem; font-weight: 500;
@@ -454,6 +479,10 @@ input:focus, textarea:focus, select:focus { border-color: var(--primary); box-sh
   .cred-card strong { font-size: .74rem; }
   .c1 { left: -10%; } .c2 { right: -12%; } .c3 { left: -8%; }
   .contact-form .row { grid-template-columns: 1fr; }
+  .skill-grid { height: 620px; }
+  .skill-grid .skill { padding: .6rem .75rem; font-size: .8rem; max-width: 160px; gap: .5rem; }
+  .skill-grid .skill img { width: 22px; height: 22px; }
+  .skill-bar { flex-direction: column; align-items: flex-start; margin-top: -1.2rem; }
   .tl-item { grid-template-columns: 44px 1fr; gap: .9rem; }
   .tl-logo { width: 44px; height: 44px; border-radius: 11px; }
   .timeline::before { left: 21px; }
