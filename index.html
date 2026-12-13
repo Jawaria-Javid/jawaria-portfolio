@@ -13,6 +13,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <script>
+    // Apply the saved colour theme before the page paints, so it never flashes.
+    try {
+      var p = JSON.parse(localStorage.getItem("jj_palette")), t = JSON.parse(localStorage.getItem("jj_theme"));
+      if (p) document.documentElement.dataset.palette = p;
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -29,6 +37,15 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-actions">
+      <div class="palette">
+        <button class="icon-btn" id="paletteBtn" aria-label="Choose colour theme" title="Colour theme" aria-haspopup="true" aria-expanded="false"><span class="swatch"></span></button>
+        <div class="palette-menu" id="paletteMenu" role="menu" aria-label="Colour themes">
+          <button role="menuitemradio" data-pick="rose"><span class="swatch rose"></span>Rose</button>
+          <button role="menuitemradio" data-pick="lilac"><span class="swatch lilac"></span>Lilac</button>
+          <button role="menuitemradio" data-pick="coral"><span class="swatch coral"></span>Coral</button>
+          <button role="menuitemradio" data-pick="mint"><span class="swatch mint"></span>Mint</button>
+        </div>
+      </div>
       <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
       <a href="assets/documents/Jawaria_Javid_CV.pdf" class="btn btn-small btn-primary nav-cv" download>Download CV</a>
       <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false">

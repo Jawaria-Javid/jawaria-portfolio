@@ -16,6 +16,8 @@
   --lav: #8b6fd6;
   --lav-soft: #f1ecfd;
   --grad: linear-gradient(120deg, #d9468c 0%, #a95fd0 55%, #7b74e0 100%);
+  --glow1: #f6b8d6;
+  --glow2: #cdbdf6;
   --on-primary: #ffffff;
   --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   --shadow: 0 1px 2px rgba(29, 26, 34, 0.04), 0 8px 24px rgba(29, 26, 34, 0.06);
@@ -40,6 +42,49 @@
   --on-primary: #1d1a22;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
   --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* ============ Colour palettes ============
+   Rose is the default (above). Each palette sets its accent colours
+   for light mode, then for dark mode. */
+:root[data-palette="lilac"] {
+  --bg: #fcfbff; --bg-alt: #f5f2fd; --border: #e6e0f5;
+  --primary: #7a4fd6; --primary-dark: #6139b8; --primary-soft: #efe8fd;
+  --lav: #3f76d8; --lav-soft: #e8effd;
+  --grad: linear-gradient(120deg, #9b5de5 0%, #6a6ff0 55%, #4ea8f0 100%);
+  --glow1: #d4c2fa; --glow2: #bcd6fb;
+}
+:root[data-palette="coral"] {
+  --bg: #fffbf8; --bg-alt: #fdf3ee; --border: #f2e2da;
+  --primary: #cf4f3c; --primary-dark: #ae3e2d; --primary-soft: #fdebe5;
+  --lav: #c26a10; --lav-soft: #fdf1e1;
+  --grad: linear-gradient(120deg, #ec5a6d 0%, #f2805a 55%, #f3a63f 100%);
+  --glow1: #fbc4b6; --glow2: #fbdcae;
+}
+:root[data-palette="mint"] {
+  --bg: #f9fdfc; --bg-alt: #eef8f6; --border: #dcebe8;
+  --primary: #0d877e; --primary-dark: #0a6b64; --primary-soft: #e1f4f1;
+  --lav: #2f6fc9; --lav-soft: #e6effc;
+  --grad: linear-gradient(120deg, #14a596 0%, #2b97cc 55%, #6377e2 100%);
+  --glow1: #a9e6dc; --glow2: #b8d5f8;
+}
+:root[data-theme="dark"][data-palette="lilac"] {
+  --bg: #12111b; --bg-alt: #171624; --card: #1e1c2d; --border: #2f2b45;
+  --primary: #b59cff; --primary-dark: #cbb8ff; --primary-soft: #2a2442;
+  --lav: #8fb3ff; --lav-soft: #1f2944;
+  --grad: linear-gradient(120deg, #c3a6ff 0%, #9aa5ff 55%, #8fd0ff 100%);
+}
+:root[data-theme="dark"][data-palette="coral"] {
+  --bg: #16110f; --bg-alt: #1c1613; --card: #241c19; --border: #3a2e29;
+  --primary: #ff9a85; --primary-dark: #ffb4a3; --primary-soft: #3a2420;
+  --lav: #ffc178; --lav-soft: #33281a;
+  --grad: linear-gradient(120deg, #ff8f9a 0%, #ffa77d 55%, #ffcb7a 100%);
+}
+:root[data-theme="dark"][data-palette="mint"] {
+  --bg: #0f1514; --bg-alt: #141c1b; --card: #1a2524; --border: #283836;
+  --primary: #5fd4c6; --primary-dark: #8be3d8; --primary-soft: #18302f;
+  --lav: #8fbfff; --lav-soft: #1c2a40;
+  --grad: linear-gradient(120deg, #5fe0cf 0%, #6cc0f2 55%, #9ea6f7 100%);
 }
 
 /* ============ Base ============ */
@@ -96,6 +141,29 @@ svg { display: block; }
 .icon-btn:hover { border-color: var(--primary); }
 .burger { display: none; }
 
+/* Palette picker */
+.palette { position: relative; }
+.palette-menu {
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 150; min-width: 180px;
+  display: grid; gap: .2rem; padding: .5rem; border-radius: 16px;
+  background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+  opacity: 0; visibility: hidden; transform: translateY(-6px); transition: all .2s;
+}
+.palette-menu.open { opacity: 1; visibility: visible; transform: none; }
+.palette-menu button {
+  display: flex; align-items: center; gap: .7rem; padding: .5rem .65rem; border-radius: 10px;
+  font-size: .88rem; font-weight: 500; text-align: left; color: var(--text);
+}
+.palette-menu button:hover { background: var(--bg-alt); }
+.palette-menu button[aria-checked="true"] { background: var(--primary-soft); color: var(--primary); }
+.palette-menu button[aria-checked="true"]::after { content: "✓"; margin-left: auto; font-weight: 700; }
+.swatch { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; box-shadow: inset 0 0 0 2px rgba(255,255,255,.55); }
+.swatch.rose { background: linear-gradient(120deg, #d9468c, #a95fd0, #7b74e0); }
+.swatch.lilac { background: linear-gradient(120deg, #9b5de5, #6a6ff0, #4ea8f0); }
+.swatch.coral { background: linear-gradient(120deg, #ec5a6d, #f2805a, #f3a63f); }
+.swatch.mint { background: linear-gradient(120deg, #14a596, #2b97cc, #6377e2); }
+#paletteBtn .swatch { width: 18px; height: 18px; background: var(--grad); }
+
 /* ============ Buttons ============ */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
@@ -133,8 +201,8 @@ svg { display: block; }
 .hero::before, .hero::after {
   content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); opacity: .55; pointer-events: none;
 }
-.hero::before { width: 460px; height: 460px; right: 4%; top: 6%; background: radial-gradient(circle, #f6b8d6, transparent 70%); }
-.hero::after { width: 380px; height: 380px; left: -6%; bottom: -10%; background: radial-gradient(circle, #cdbdf6, transparent 70%); }
+.hero::before { width: 460px; height: 460px; right: 4%; top: 6%; background: radial-gradient(circle, var(--glow1), transparent 70%); }
+.hero::after { width: 380px; height: 380px; left: -6%; bottom: -10%; background: radial-gradient(circle, var(--glow2), transparent 70%); }
 [data-theme="dark"] .hero::before, [data-theme="dark"] .hero::after { opacity: .22; }
 .typed-line { font-family: var(--font-mono); font-size: clamp(.95rem, 1.8vw, 1.15rem) !important; }
 .typed-line::before { content: "> "; color: var(--lav); font-weight: 600; }

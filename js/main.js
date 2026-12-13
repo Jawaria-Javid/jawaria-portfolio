@@ -46,6 +46,32 @@
     applyTheme(next);
     store.set("theme", next);
   });
+
+  /* ---------- Colour palette (Rose, Lilac, Coral, Mint) ---------- */
+  const paletteBtn = $("#paletteBtn"), paletteMenu = $("#paletteMenu");
+  const PALETTES = ["rose", "lilac", "coral", "mint"];
+  const applyPalette = (p) => {
+    if (!PALETTES.includes(p)) p = "rose";
+    root.dataset.palette = p;
+    $$("button", paletteMenu).forEach((b) => b.setAttribute("aria-checked", String(b.dataset.pick === p)));
+  };
+  const setPaletteMenu = (open) => {
+    paletteMenu.classList.toggle("open", open);
+    paletteBtn.setAttribute("aria-expanded", String(open));
+  };
+  applyPalette(store.get("palette", "rose"));
+  paletteBtn.addEventListener("click", (e) => { e.stopPropagation(); setPaletteMenu(!paletteMenu.classList.contains("open")); });
+  paletteMenu.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-pick]");
+    if (!b) return;
+    applyPalette(b.dataset.pick);
+    store.set("palette", b.dataset.pick);
+    setPaletteMenu(false);
+    toast(b.textContent.trim() + " theme");
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".palette")) setPaletteMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setPaletteMenu(false); });
+
   $("#year").textContent = new Date().getFullYear();
 
   /* ---------- Typing effect ---------- */
