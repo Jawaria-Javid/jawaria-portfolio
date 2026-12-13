@@ -435,8 +435,8 @@
   document.addEventListener("visibilitychange", () => { document.hidden ? stop() : start(); audio.update(); });
 
   resize();
-  // First-time visitors get the thunderstorm; after that, their own choice.
-  let saved = "rain";
-  try { saved = JSON.parse(localStorage.getItem(KEY)) || "rain"; } catch {}
+  // First-time visitors get a plain page; weather is opt-in from the menu.
+  let saved = "off";
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || "off"; } catch {}
   setMode(saved, false);
 })();
