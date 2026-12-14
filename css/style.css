@@ -668,3 +668,12 @@ html:not([data-weather="rain"]) .buddy, html:not([data-weather="rain"]) .buddy-u
   .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Muhammad's chibi next to the rain buddy (links to muhammadsaadafridi.me) */
+.buddy-friend { display: block; left: calc(.9rem + 150px); }
+.buddy-friend .buddy-body { display: block; }
+.buddy-friend .buddy-svg { transition: transform .2s; }
+.buddy-friend:hover .buddy-svg, .buddy-friend:focus-visible .buddy-svg { transform: translateY(-4px) scale(1.04); }
+.buddy-friend:hover .buddy-bubble, .buddy-friend:focus-visible .buddy-bubble { opacity: 1; transform: none; }
+.buddy-friend:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 12px; }
+@media (max-width: 560px) { .buddy-friend { left: calc(.5rem + 116px); } }
