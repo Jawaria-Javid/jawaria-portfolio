@@ -141,6 +141,34 @@ const TIMELINE = [
 
 const PROJECTS = [
   {
+    title: "Fyltrix",
+    subtitle: "Private file converter for Windows & Linux",
+    category: "desktop",
+    icon: "assets/projects/fyltrix-icon.png",
+    image: "assets/projects/fyltrix-home.jpg",
+    imageAlt: "Fyltrix home screen: a drop area for files and a tile for each tool",
+    status: "Released · v0.1.0",
+    tags: ["Python", "FastAPI", "React", "TypeScript", "Electron"],
+    summary: "A desktop app that converts images, PDFs and Office files on your own computer. Nothing is uploaded.",
+    details: [
+      "Images: convert, resize and compress, including iPhone HEIC photos.",
+      "Passport photos cropped to official sizes, with printable A4 and Letter sheets.",
+      "PDF tools: merge, split, reorder pages, compress, and add or remove passwords.",
+      "Office to PDF and PDF to Word; macros never run.",
+      "Each job runs in its own process with time and memory limits, so a damaged file can't crash the app.",
+      "Built with Muhammad Saad Afridi.",
+    ],
+    downloads: [
+      { label: "Download for Windows", note: "Installer · 148 MB", href: "https://github.com/MuhammadAfridi1/Fyltrix/releases/latest/download/Fyltrix-Windows-Setup.exe", primary: true },
+      { label: "Download for Linux", note: ".deb for Ubuntu, Debian, Mint · 138 MB", href: "https://github.com/MuhammadAfridi1/Fyltrix/releases/latest/download/Fyltrix-Linux.deb" },
+    ],
+    moreDownloads: [
+      { label: "Windows portable (no install)", href: "https://github.com/MuhammadAfridi1/Fyltrix/releases/latest/download/Fyltrix-Windows-Portable.exe" },
+      { label: "Linux AppImage", href: "https://github.com/MuhammadAfridi1/Fyltrix/releases/latest/download/Fyltrix-Linux.AppImage" },
+    ],
+    source: "https://github.com/Jawaria-Javid/Fyltrix",
+  },
+  {
     title: "ServeNear",
     subtitle: "Local services marketplace app",
     category: "mobile",

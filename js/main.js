@@ -311,12 +311,12 @@
     projectGrid.innerHTML = "";
     PROJECTS.filter((p) => f.key === "all" || p.category.split(" ").includes(f.key)).forEach((p, i) => {
       const card = el("button", { class: "project", type: "button", "aria-label": `Details: ${p.title}` }, [
-        el("div", { class: "project-top" }, [projectIcon(p), el("span", { class: "badge" + (p.status === "Published" ? " published" : ""), text: p.status })]),
+        el("div", { class: "project-top" }, [projectIcon(p), el("span", { class: "badge" + (/^(Published|Released)/.test(p.status) ? " published" : ""), text: p.status })]),
         el("h3", { text: p.title }),
         el("p", { class: "sub", text: p.subtitle }),
         el("p", { class: "sum", text: p.summary }),
         el("div", { class: "tags" }, p.tags.map((t) => el("span", { class: "tag", text: t }))),
-        el("span", { class: "more", text: "View details →" }),
+        el("span", { class: "more", text: p.downloads ? "View details & download →" : "View details →" }),
       ]);
       card.style.animationDelay = i * 60 + "ms";
       card.addEventListener("click", () => openProject(p));
@@ -354,9 +354,21 @@
       el("span", { class: "kicker", text: p.status }),
       el("h3", { id: "modalTitle", text: p.title }),
       el("p", { class: "sub", text: p.subtitle }),
+      p.image ? el("img", { class: "project-shot", src: p.image, alt: p.imageAlt || "", loading: "lazy" }) : null,
       el("ul", {}, p.details.map((d) => el("li", { text: d }))),
       el("div", { class: "tags" }, p.tags.map((t) => el("span", { class: "tag", text: t })))
     );
+    // Direct download buttons: each link is the file itself, so it downloads straight away.
+    if (p.downloads) {
+      body.append(el("div", { class: "dl-row" }, p.downloads.map((d) =>
+        el("a", { class: "btn dl-btn " + (d.primary ? "btn-primary" : "btn-ghost"), href: d.href, download: "" }, [
+          el("span", { class: "dl-label", text: d.label }),
+          el("small", { text: d.note }),
+        ]))));
+      const extras = (p.moreDownloads || []).map((d) => el("a", { href: d.href, download: "", text: d.label }));
+      if (p.source) extras.push(el("a", { href: p.source, target: "_blank", rel: "noopener", text: "Source code on GitHub ↗" }));
+      if (extras.length) body.append(el("p", { class: "dl-more" }, extras));
+    }
     openModal($("#projectModal"));
   };
 
